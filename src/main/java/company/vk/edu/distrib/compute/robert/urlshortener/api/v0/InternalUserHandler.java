@@ -2,11 +2,11 @@ package company.vk.edu.distrib.compute.robert.urlshortener.api.v0;
 
 import java.io.IOException;
 
-import company.vk.edu.distrib.compute.robert.urlshortener.api.models.AbstractHandler;
-import company.vk.edu.distrib.compute.robert.urlshortener.api.models.HttpStatus;
-import company.vk.edu.distrib.compute.robert.urlshortener.api.models.Request;
-import company.vk.edu.distrib.compute.robert.urlshortener.api.models.Response;
-import company.vk.edu.distrib.compute.robert.urlshortener.dao.RobertDao;
+import company.vk.edu.distrib.compute.robert.api.models.AbstractHandler;
+import company.vk.edu.distrib.compute.robert.api.models.HttpStatus;
+import company.vk.edu.distrib.compute.robert.api.models.Request;
+import company.vk.edu.distrib.compute.robert.api.models.Response;
+import company.vk.edu.distrib.compute.robert.dao.RobertDao;
 import company.vk.edu.distrib.compute.robert.urlshortener.utils.Credentials;
 
 // * Во всех случаях, когда передаётся либо не валидный `<ID>` либо невалидная ссылка в теле запроса (POST/PUT методы)
@@ -28,7 +28,7 @@ public class InternalUserHandler extends AbstractHandler {
     // тестирования. В реальных сервисах такое делается по-другому.
     @Override
     public Response post(Request request) throws IOException {
-        Credentials creds = Credentials.from(request.body());
+        Credentials creds = Credentials.from(request.bodyAsString());
 
         dao.upsert(creds.user(), creds.password());
 
